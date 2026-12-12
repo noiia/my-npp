@@ -1,0 +1,30 @@
+services:
+  newspaper:
+    build: .
+    image: newspaper:latest
+    container_name: newspaper
+    restart: unless-stopped
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
+      PUBLIC_URL: ${PUBLIC_URL:-https://news.elnoia.fr}
+      ALLOWED_EMAIL_DOMAINS: ${ALLOWED_EMAIL_DOMAINS:?set ALLOWED_EMAIL_DOMAINS in .env}
+      VAPID_SUBJECT: ${VAPID_SUBJECT:?set VAPID_SUBJECT in .env, e.g. mailto:you@elnoia.fr}
+      RETENTION_DAYS: ${RETENTION_DAYS:-90}
+      # Email: self-signup and alerts (leave SMTP_HOST empty to disable)
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-}
+      SMTP_SECURITY: ${SMTP_SECURITY:-starttls}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+      MAIL_FROM_NAME: ${MAIL_FROM_NAME:-Morning Edition}
+    ports:
+      - "127.0.0.1:8087:8080"   # only the reverse proxy on this host reaches it
+    volumes:
+      - newspaper-data:/data
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+
+volumes:
+  newspaper-data:

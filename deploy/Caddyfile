@@ -1,0 +1,5 @@
+# The app requires a login, so it can be reached from the internet.
+news.elnoia.fr {
+	header Strict-Transport-Security "max-age=31536000"
+	reverse_proxy 127.0.0.1:8087
+}

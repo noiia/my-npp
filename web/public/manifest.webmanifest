@@ -1,0 +1,10 @@
+{
+  "id": "/", "name": "Morning Edition", "short_name": "Edition", "start_url": "/", "scope": "/",
+  "display": "standalone", "background_color": "#edf0f3", "theme_color": "#14213d",
+  "description": "Your daily tech newspaper, with sources you can check.",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
