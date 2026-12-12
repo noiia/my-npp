@@ -1,7 +1,6 @@
 services:
   newspaper:
-    build: .
-    image: newspaper:latest
+    image: ghcr.io/noiia/my-npp:latest   # built by .github/workflows/image.yml on each push to main
     container_name: newspaper
     restart: unless-stopped
     environment:

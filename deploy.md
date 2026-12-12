@@ -1,11 +1,11 @@
 # Deploying Morning Edition
 
 Go version (Echo), multi-user. Target: `srv-ubu-02` (Docker, Caddy), at `news.elnoia.fr`.
-The image has not been built or run in Docker yet, so read the output of the first build.
+CI builds the image on every push to `main` and publishes it as `ghcr.io/noiia/my-npp:latest`.
 
 ## Prerequisites
 
-- Docker with Compose v2, and access to Docker Hub, the npm registry and the Go module proxy to build.
+- Docker with Compose v2, and access to `ghcr.io` to pull the image.
 - Caddy with ports 80 and 443 reachable from the internet, and a public `A` record for the domain.
 - An SMTP account if people should sign up themselves or receive email.
 
@@ -34,11 +34,11 @@ Push (VAPID) keys are generated on first start and kept in the database. Never c
 ## 1. Start
 
 ```sh
-unzip newspaper.zip && cd newspaper
+git clone https://github.com/noiia/my-npp.git newspaper && cd newspaper   # for compose.yaml and .env.example
 cp .env.example .env
 openssl rand -hex 32          # paste into JWT_SECRET
 nano .env
-docker compose up -d --build  # the build also runs the tests
+docker compose up -d          # pulls the image; CI ran the tests when it built it
 docker compose ps             # wait for "healthy"
 docker compose logs newspaper
 ```
@@ -84,7 +84,7 @@ Other users follow `TUTORIAL.md`.
 ## Maintenance
 
 ```sh
-docker compose up -d --build                          # apply an update
+docker compose pull && docker compose up -d           # apply an update
 docker compose stop && docker compose cp newspaper:/data ./backup && docker compose start
 ```
 
