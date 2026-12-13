@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { api, type Me, type Policy } from './api';
 import { PushSettings, forgetThisDevice } from './Notifications';
+import { Tutorial } from './Tutorial';
 
 function useAction() {
   const [message, setMessage] = useState('');
@@ -131,6 +132,10 @@ function Publishing({ me }: { me: Me }) {
         </form>
       )}
       <p role="status">{message}</p>
+      <details>
+        <summary>How to set up your assistant</summary>
+        <Tutorial endpoint={me.endpoint} />
+      </details>
     </section>
   );
 }

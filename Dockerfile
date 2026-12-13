@@ -4,6 +4,8 @@ WORKDIR /src
 COPY web/package.json web/package-lock.json ./
 RUN npm ci
 COPY web/ ./
+# The in-app tutorial imports it (../../TUTORIAL.md from src/).
+COPY TUTORIAL.md /TUTORIAL.md
 RUN npm run build
 
 # 2. Test and build the API into one static binary
