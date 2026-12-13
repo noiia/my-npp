@@ -126,3 +126,8 @@ input:not([type='search']):not([type='date']):not([type='checkbox']), select {
 .chips.wrap { flex-wrap: wrap; overflow: visible; }
 .secret { display: block; overflow-wrap: anywhere; background: var(--paper); border-radius: 0.6rem; padding: 0.7rem; font-size: 0.85rem; user-select: all; }
 .danger { background: var(--proof); color: var(--paper); border: 0; border-radius: 0.6rem; min-height: 2.75rem; padding: 0 1.1rem; font-weight: 600; }
+
+.tutorial { width: min(40rem, calc(100% - 2rem)); max-height: 85vh; border: 0; border-radius: 0.9rem; padding: 1.1rem; background: var(--sheet); color: var(--ink); }
+.tutorial::backdrop { background: rgb(0 0 0 / 0.55); }
+.tutorial h2 { font-size: 1.5rem; margin: 0.3rem 0 0.5rem; }
+.tutorial .prose pre, .form-page .prose pre { background: var(--paper); }

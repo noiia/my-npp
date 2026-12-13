@@ -9,6 +9,7 @@ import { EditionView } from './EditionView';
 import { Home } from './Home';
 import { Link, navigate, useLocation } from './router';
 import { Settings } from './Settings';
+import { TutorialDialog } from './Tutorial';
 
 function App() {
   const { path, search } = useLocation();
@@ -44,6 +45,7 @@ function App() {
         : path === '/settings' ? <Settings me={me} onChange={setMe} onSignedOut={() => { signedOut(); navigate('/'); }} />
         : date ? <EditionView date={date} />
         : <Home search={search} />}
+      {me && path !== '/confirm' && <TutorialDialog me={me} />}
     </>
   );
 }
